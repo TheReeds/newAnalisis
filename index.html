@@ -475,6 +475,9 @@ Estado_alarma(<span class="math-notation">t</span>) = {
     <br>&nbsp;&nbsp;&nbsp;&nbsp;0,  si <span class="math-notation">P</span>(fuego) <span class="math-operator"><</span> <span class="math-notation">θ</span><span class="math-subscript">bajo</span>
     <br>&nbsp;&nbsp;&nbsp;&nbsp;Estado_alarma(<span class="math-notation">t</span>-1),  si <span class="math-notation">θ</span><span class="math-subscript">bajo</span> <span class="math-operator">≤</span> <span class="math-notation">P</span>(fuego) <span class="math-operator">≤</span> <span class="math-notation">θ</span><span class="math-subscript">alto</span>
 <br>}
+<div class="formulaFoto">
+    <img src="modelocontrolador.png" alt="Modelo matemático de la función de control con histéresis" class="math-image">
+  </div>
                 </div>
                 
                 <h3>Filtro Temporal (Reducción de Ruido):</h3>
@@ -515,6 +518,7 @@ Estado_alarma(<span class="math-notation">t</span>) = {
                 <h3>Diagrama de Retroalimentación</h3>
                 <p>Entrada (Video) → CNN → P(fuego) → Filtro Temporal → Controlador Histéresis → Alarma</p>
                 <p>↑_________________________Retroalimentación del Estado_________________________↓</p>
+                <img src="Diagramaretro.png" alt="Modelo matemático retroalimernacion">>
             </div>
         </div>
 
@@ -714,7 +718,9 @@ def simulate(self, fire_scenario, duration=100, noise=0.1, use_filter=True):
                 <li><strong>Validación cruzada:</strong> 90% entrenamiento, 10% prueba</li>
                 <li><strong>Épocas de entrenamiento:</strong> 100</li>
             </ul>
+            <img src="dataset.png">
         </div>
+        
 
         <!-- Diapositiva 9: Análisis Comparativo -->
         <div class="slide">
@@ -771,9 +777,10 @@ def simulate(self, fire_scenario, duration=100, noise=0.1, use_filter=True):
                     <li><strong>Procesamiento en tiempo real</strong> en hardware limitado</li>
                 </ul>
             </div>
-            
+            <img src="analisiscomparativo.png">
             <h3>Trade-offs Identificados:</h3>
             <p>Existe un balance óptimo entre complejidad del modelo (número de parámetros) y precisión de detección, donde FireNet-v2 logra el mejor equilibrio para aplicaciones IoT.</p>
+            
         </div>
 
         <!-- Diapositiva 10: Conclusiones -->
