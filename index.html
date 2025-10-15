@@ -12,9 +12,9 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: #333;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+            background: #000000;
+            color: #E8E8E8;
             overflow: hidden;
         }
 
@@ -30,13 +30,13 @@
             width: 90%;
             max-width: 1200px;
             height: 85vh;
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            background: #181818;
+            border-radius: 0;
             padding: 60px;
             display: none;
             overflow-y: auto;
-            animation: slideIn 0.5s ease-in-out;
+            animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-left: 3px solid #E82127;
         }
 
         .slide.active {
@@ -46,178 +46,311 @@
         @keyframes slideIn {
             from {
                 opacity: 0;
-                transform: translateX(50px);
+                transform: translateY(20px);
             }
             to {
                 opacity: 1;
-                transform: translateX(0);
+                transform: translateY(0);
             }
         }
 
+        /* Scrollbar personalizado */
+        .slide::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .slide::-webkit-scrollbar-track {
+            background: #000;
+        }
+
+        .slide::-webkit-scrollbar-thumb {
+            background: #E82127;
+            border-radius: 4px;
+        }
+
         h1 {
-            color: #764ba2;
+            color: #FFFFFF;
             font-size: 2.5em;
             margin-bottom: 30px;
-            border-bottom: 3px solid #667eea;
-            padding-bottom: 15px;
+            font-weight: 500;
+            letter-spacing: -0.5px;
+            border-bottom: 1px solid #333333;
+            padding-bottom: 20px;
         }
 
         h2 {
-            color: #667eea;
-            font-size: 1.8em;
-            margin: 25px 0 15px 0;
+            color: #E82127;
+            font-size: 1.6em;
+            margin: 30px 0 20px 0;
+            font-weight: 500;
+            letter-spacing: -0.3px;
         }
 
         h3 {
-            color: #764ba2;
-            font-size: 1.4em;
-            margin: 20px 0 10px 0;
+            color: #CCCCCC;
+            font-size: 1.3em;
+            margin: 25px 0 15px 0;
+            font-weight: 400;
+        }
+
+        h4 {
+            color: #B0B0B0;
+            font-size: 1.1em;
+            margin: 15px 0 10px 0;
+            font-weight: 400;
         }
 
         p, li {
-            line-height: 1.8;
-            margin-bottom: 15px;
-            font-size: 1.1em;
+            line-height: 1.7;
+            margin-bottom: 12px;
+            font-size: 1em;
+            color: #B8B8B8;
+            font-weight: 300;
         }
 
         ul {
-            margin-left: 30px;
+            margin-left: 25px;
+            list-style: none;
+        }
+
+        ul li::before {
+            content: "•";
+            color: #E82127;
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        strong {
+            color: #FFFFFF;
+            font-weight: 500;
         }
 
         .math-section {
-            background: #f8f9fa;
-            border-left: 4px solid #667eea;
-            padding: 20px;
-            margin: 20px 0;
-            border-radius: 8px;
+            background: #0F0F0F;
+            border-left: 2px solid #E82127;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 0;
         }
 
         .formula {
-            background: #fff;
-            border: 2px solid #e9ecef;
-            padding: 15px;
-            margin: 15px 0;
-            border-radius: 5px;
-            font-family: 'Courier New', monospace;
-            font-size: 1.1em;
+            background: #000000;
+            border: 1px solid #2A2A2A;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0;
+            font-family: 'Courier New', 'Consolas', monospace;
+            font-size: 1em;
+            color: #FFFFFF;
+            line-height: 1.8;
+            overflow-x: auto;
+        }
+
+        .formula::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .formula::-webkit-scrollbar-track {
+            background: #181818;
+        }
+
+        .formula::-webkit-scrollbar-thumb {
+            background: #E82127;
         }
 
         .highlight {
-            background: linear-gradient(120deg, #f093fb 0%, #f5576c 100%);
-            color: white;
-            padding: 3px 8px;
-            border-radius: 4px;
+            background: #E82127;
+            color: #FFFFFF;
+            padding: 2px 8px;
+            border-radius: 0;
+            font-weight: 500;
         }
 
         .navigation {
             position: fixed;
-            bottom: 30px;
+            bottom: 40px;
             left: 50%;
             transform: translateX(-50%);
             display: flex;
-            gap: 20px;
+            gap: 15px;
             z-index: 1000;
         }
 
         .nav-btn {
-            padding: 12px 25px;
-            background: white;
-            color: #764ba2;
-            border: none;
-            border-radius: 25px;
+            padding: 14px 28px;
+            background: #000000;
+            color: #FFFFFF;
+            border: 1px solid #333333;
+            border-radius: 0;
             cursor: pointer;
-            font-size: 1em;
-            font-weight: bold;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-            transition: all 0.3s;
+            font-size: 0.95em;
+            font-weight: 400;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            letter-spacing: 0.5px;
         }
 
-        .nav-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        .nav-btn:hover:not(:disabled) {
+            background: #FFFFFF;
+            color: #000000;
+            border-color: #FFFFFF;
         }
 
         .nav-btn:disabled {
-            opacity: 0.5;
+            opacity: 0.3;
             cursor: not-allowed;
+        }
+
+        #slideIndicator {
+            cursor: default;
+            border-color: #E82127;
+            color: #E82127;
+        }
+
+        #slideIndicator:hover {
+            background: #000000;
+            color: #E82127;
         }
 
         .slide-number {
             position: absolute;
             top: 30px;
             right: 30px;
-            background: #667eea;
-            color: white;
-            padding: 8px 15px;
-            border-radius: 20px;
-            font-weight: bold;
+            background: transparent;
+            color: #666666;
+            padding: 0;
+            font-weight: 300;
+            font-size: 0.9em;
+            letter-spacing: 1px;
         }
 
         .variables-table {
             width: 100%;
             border-collapse: collapse;
-            margin: 20px 0;
+            margin: 25px 0;
+            font-size: 0.95em;
         }
 
         .variables-table th {
-            background: #667eea;
-            color: white;
-            padding: 12px;
+            background: #000000;
+            color: #FFFFFF;
+            padding: 15px;
             text-align: left;
+            font-weight: 500;
+            border-bottom: 2px solid #E82127;
         }
 
         .variables-table td {
-            border: 1px solid #ddd;
-            padding: 10px;
+            border: 1px solid #2A2A2A;
+            padding: 12px 15px;
+            color: #B8B8B8;
         }
 
-        .variables-table tr:nth-child(even) {
-            background: #f8f9fa;
+        .variables-table tr:hover {
+            background: #0F0F0F;
         }
 
         .code-block {
-            background: #2d2d2d;
-            color: #f8f8f2;
-            padding: 20px;
-            border-radius: 8px;
-            font-family: 'Courier New', monospace;
+            background: #000000;
+            color: #E8E8E8;
+            padding: 25px;
+            border-radius: 0;
+            font-family: 'Courier New', 'Consolas', monospace;
             font-size: 0.9em;
             overflow-x: auto;
-            margin: 20px 0;
+            margin: 25px 0;
+            border: 1px solid #2A2A2A;
+            line-height: 1.6;
+        }
+
+        .code-block::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .code-block::-webkit-scrollbar-track {
+            background: #181818;
+        }
+
+        .code-block::-webkit-scrollbar-thumb {
+            background: #E82127;
         }
 
         .diagram {
-            background: #fff;
-            border: 2px dashed #667eea;
+            background: #0F0F0F;
+            border: 1px solid #2A2A2A;
             padding: 30px;
-            margin: 20px 0;
+            margin: 25px 0;
             text-align: center;
-            border-radius: 10px;
+            border-radius: 0;
+        }
+
+        .diagram h3 {
+            margin-bottom: 20px;
+        }
+
+        .diagram p {
+            color: #B8B8B8;
+            line-height: 1.8;
         }
 
         .metrics-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 20px;
-            margin: 20px 0;
+            margin: 30px 0;
         }
 
         .metric-card {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #000000;
+            border: 1px solid #2A2A2A;
             color: white;
-            padding: 20px;
-            border-radius: 10px;
+            padding: 30px;
+            border-radius: 0;
             text-align: center;
+            transition: all 0.3s;
+        }
+
+        .metric-card:hover {
+            border-color: #E82127;
+            transform: translateY(-2px);
         }
 
         .metric-card h4 {
-            font-size: 1.2em;
-            margin-bottom: 10px;
+            font-size: 1em;
+            margin-bottom: 15px;
+            color: #999999;
+            font-weight: 400;
+            letter-spacing: 1px;
+            text-transform: uppercase;
         }
 
         .metric-card .value {
-            font-size: 2em;
-            font-weight: bold;
+            font-size: 2.5em;
+            font-weight: 300;
+            color: #E82127;
+            letter-spacing: -1px;
+        }
+
+        /* Mejoras matemáticas */
+        .math-notation {
+            font-style: italic;
+            color: #E82127;
+        }
+
+        .math-operator {
+            color: #999999;
+            margin: 0 5px;
+        }
+
+        .math-subscript {
+            font-size: 0.75em;
+            vertical-align: sub;
+        }
+
+        .math-superscript {
+            font-size: 0.75em;
+            vertical-align: super;
         }
     </style>
 </head>
@@ -281,7 +414,7 @@
             <div class="math-section">
                 <h3>Función de Propagación hacia Adelante:</h3>
                 <div class="formula">
-                    y = softmax(D₂(σ(D₁(σ(F(P₃(σ(C₃(P₂(σ(C₂(P₁(ReLU(C₁(x)))))))))))))
+                    <span class="math-notation">y</span> <span class="math-operator">=</span> softmax(<span class="math-notation">D</span><span class="math-subscript">2</span>(<span class="math-notation">σ</span>(<span class="math-notation">D</span><span class="math-subscript">1</span>(<span class="math-notation">σ</span>(<span class="math-notation">F</span>(<span class="math-notation">P</span><span class="math-subscript">3</span>(<span class="math-notation">σ</span>(<span class="math-notation">C</span><span class="math-subscript">3</span>(<span class="math-notation">P</span><span class="math-subscript">2</span>(<span class="math-notation">σ</span>(<span class="math-notation">C</span><span class="math-subscript">2</span>(<span class="math-notation">P</span><span class="math-subscript">1</span>(ReLU(<span class="math-notation">C</span><span class="math-subscript">1</span>(<span class="math-notation">x</span>)))))))))))))
                 </div>
                 
                 <h3>Donde:</h3>
@@ -292,32 +425,32 @@
                         <th>Dimensiones</th>
                     </tr>
                     <tr>
-                        <td>x</td>
+                        <td><span class="math-notation">x</span></td>
                         <td>Imagen de entrada</td>
                         <td>64×64×3</td>
                     </tr>
                     <tr>
-                        <td>C₁, C₂, C₃</td>
+                        <td><span class="math-notation">C</span><span class="math-subscript">1</span>, <span class="math-notation">C</span><span class="math-subscript">2</span>, <span class="math-notation">C</span><span class="math-subscript">3</span></td>
                         <td>Capas convolucionales</td>
                         <td>15, 20, 30 filtros</td>
                     </tr>
                     <tr>
-                        <td>P₁, P₂, P₃</td>
+                        <td><span class="math-notation">P</span><span class="math-subscript">1</span>, <span class="math-notation">P</span><span class="math-subscript">2</span>, <span class="math-notation">P</span><span class="math-subscript">3</span></td>
                         <td>Capas de pooling promedio</td>
                         <td>2×2</td>
                     </tr>
                     <tr>
-                        <td>D₁, D₂</td>
+                        <td><span class="math-notation">D</span><span class="math-subscript">1</span>, <span class="math-notation">D</span><span class="math-subscript">2</span></td>
                         <td>Capas densas</td>
                         <td>256, 128 neuronas</td>
                     </tr>
                     <tr>
-                        <td>σ</td>
+                        <td><span class="math-notation">σ</span></td>
                         <td>Función de activación Sigmoid</td>
-                        <td>σ(z) = 1/(1+e⁻ᶻ)</td>
+                        <td><span class="math-notation">σ</span>(<span class="math-notation">z</span>) <span class="math-operator">=</span> 1/(1+<span class="math-notation">e</span><span class="math-superscript">-z</span>)</td>
                     </tr>
                     <tr>
-                        <td>F</td>
+                        <td><span class="math-notation">F</span></td>
                         <td>Operación Flatten</td>
                         <td>1080 → 256</td>
                     </tr>
@@ -337,16 +470,16 @@
             <div class="math-section">
                 <h3>Función de Control con Histéresis:</h3>
                 <div class="formula">
-                    Estado_alarma(t) = {
-                        <br>&nbsp;&nbsp;&nbsp;&nbsp;1, si P(fuego) > θ_alto
-                        <br>&nbsp;&nbsp;&nbsp;&nbsp;0, si P(fuego) < θ_bajo
-                        <br>&nbsp;&nbsp;&nbsp;&nbsp;Estado_alarma(t-1), si θ_bajo ≤ P(fuego) ≤ θ_alto
-                    <br>}
+Estado_alarma(<span class="math-notation">t</span>) = {
+    <br>&nbsp;&nbsp;&nbsp;&nbsp;1,  si <span class="math-notation">P</span>(fuego) <span class="math-operator">></span> <span class="math-notation">θ</span><span class="math-subscript">alto</span>
+    <br>&nbsp;&nbsp;&nbsp;&nbsp;0,  si <span class="math-notation">P</span>(fuego) <span class="math-operator"><</span> <span class="math-notation">θ</span><span class="math-subscript">bajo</span>
+    <br>&nbsp;&nbsp;&nbsp;&nbsp;Estado_alarma(<span class="math-notation">t</span>-1),  si <span class="math-notation">θ</span><span class="math-subscript">bajo</span> <span class="math-operator">≤</span> <span class="math-notation">P</span>(fuego) <span class="math-operator">≤</span> <span class="math-notation">θ</span><span class="math-subscript">alto</span>
+<br>}
                 </div>
                 
                 <h3>Filtro Temporal (Reducción de Ruido):</h3>
                 <div class="formula">
-                    P_filtrada(t) = (1/w) × Σᵢ₌₀ʷ⁻¹ P(t-i)
+                    <span class="math-notation">P</span><span class="math-subscript">filtrada</span>(<span class="math-notation">t</span>) <span class="math-operator">=</span> (1/<span class="math-notation">w</span>) <span class="math-operator">×</span> Σ<span class="math-superscript">w-1</span><span class="math-subscript">i=0</span> <span class="math-notation">P</span>(<span class="math-notation">t</span>-<span class="math-notation">i</span>)
                 </div>
                 
                 <table class="variables-table">
@@ -356,22 +489,22 @@
                         <th>Valor Típico</th>
                     </tr>
                     <tr>
-                        <td>θ_alto</td>
+                        <td><span class="math-notation">θ</span><span class="math-subscript">alto</span></td>
                         <td>Umbral superior de activación</td>
                         <td>0.85</td>
                     </tr>
                     <tr>
-                        <td>θ_bajo</td>
+                        <td><span class="math-notation">θ</span><span class="math-subscript">bajo</span></td>
                         <td>Umbral inferior de desactivación</td>
                         <td>0.70</td>
                     </tr>
                     <tr>
-                        <td>P(fuego)</td>
+                        <td><span class="math-notation">P</span>(fuego)</td>
                         <td>Probabilidad de detección de fuego</td>
                         <td>[0, 1]</td>
                     </tr>
                     <tr>
-                        <td>w</td>
+                        <td><span class="math-notation">w</span></td>
                         <td>Tamaño de ventana del filtro</td>
                         <td>5 frames</td>
                     </tr>
@@ -394,8 +527,7 @@
             
             <h3>Componentes del Simulador:</h3>
             
-            <div class="code-block">
-class FireNetV2Simulator:
+            <div class="code-block">class FireNetV2Simulator:
     def sensor_reading(self, true_fire_present, noise_level=0.1):
         """Simula lectura del sensor CNN con ruido gaussiano"""
         base_prob = 0.95 if true_fire_present else 0.05
@@ -408,8 +540,7 @@ class FireNetV2Simulator:
             self.alarm_state = True
         elif fire_probability < self.threshold_low:
             self.alarm_state = False
-        return self.alarm_state
-            </div>
+        return self.alarm_state</div>
             
             <h3>Escenarios de Prueba Simulados:</h3>
             <ul>
@@ -421,8 +552,8 @@ class FireNetV2Simulator:
             <div class="math-section">
                 <h3>Modelo Estocástico del Ruido:</h3>
                 <div class="formula">
-                    P_observada = P_real + ε, donde ε ~ N(0, σ²)
-                    <br>σ = 0.1 (nivel de ruido configurable)
+                    <span class="math-notation">P</span><span class="math-subscript">observada</span> <span class="math-operator">=</span> <span class="math-notation">P</span><span class="math-subscript">real</span> <span class="math-operator">+</span> <span class="math-notation">ε</span>,  donde <span class="math-notation">ε</span> ~ N(0, <span class="math-notation">σ</span><span class="math-superscript">2</span>)
+                    <br><span class="math-notation">σ</span> <span class="math-operator">=</span> 0.1 (nivel de ruido configurable)
                 </div>
             </div>
         </div>
@@ -437,7 +568,7 @@ class FireNetV2Simulator:
             <div class="math-section">
                 <h3>Función Objetivo Compuesta:</h3>
                 <div class="formula">
-                    Minimizar: L = α·L_CE + β·(#params/10⁶) + γ·(1/fps)
+                    Minimizar: <span class="math-notation">L</span> <span class="math-operator">=</span> <span class="math-notation">α</span>·<span class="math-notation">L</span><span class="math-subscript">CE</span> <span class="math-operator">+</span> <span class="math-notation">β</span>·(#params/10<span class="math-superscript">6</span>) <span class="math-operator">+</span> <span class="math-notation">γ</span>·(1/fps)
                 </div>
                 
                 <h3>Sujeto a:</h3>
@@ -457,28 +588,28 @@ class FireNetV2Simulator:
                         <th>Peso</th>
                     </tr>
                     <tr>
-                        <td>L_CE</td>
+                        <td><span class="math-notation">L</span><span class="math-subscript">CE</span></td>
                         <td>Cross-Entropy Loss</td>
-                        <td>α = 0.6</td>
+                        <td><span class="math-notation">α</span> = 0.6</td>
                     </tr>
                     <tr>
                         <td>#params</td>
                         <td>Número de parámetros entrenables</td>
-                        <td>β = 0.3</td>
+                        <td><span class="math-notation">β</span> = 0.3</td>
                     </tr>
                     <tr>
                         <td>fps</td>
                         <td>Frames por segundo</td>
-                        <td>γ = 0.1</td>
+                        <td><span class="math-notation">γ</span> = 0.1</td>
                     </tr>
                 </table>
             </div>
             
             <h3>Algoritmo de Optimización: Adam</h3>
             <div class="formula">
-                θ_{t+1} = θ_t - η·m̂_t/√(v̂_t + ε)
+                <span class="math-notation">θ</span><span class="math-subscript">t+1</span> <span class="math-operator">=</span> <span class="math-notation">θ</span><span class="math-subscript">t</span> <span class="math-operator">-</span> <span class="math-notation">η</span>·<span class="math-notation">m̂</span><span class="math-subscript">t</span>/√(<span class="math-notation">v̂</span><span class="math-subscript">t</span> <span class="math-operator">+</span> <span class="math-notation">ε</span>)
             </div>
-            <p>Con learning rate η = 0.001, β₁ = 0.9, β₂ = 0.999</p>
+            <p>Con learning rate <span class="math-notation">η</span> = 0.001, <span class="math-notation">β</span><span class="math-subscript">1</span> = 0.9, <span class="math-notation">β</span><span class="math-subscript">2</span> = 0.999</p>
         </div>
 
         <!-- Diapositiva 7: Métricas de Desempeño -->
@@ -492,19 +623,19 @@ class FireNetV2Simulator:
                 <h3>Métricas Principales:</h3>
                 
                 <div class="formula">
-                    Accuracy = (TP + TN) / (TP + TN + FP + FN)
+                    Accuracy <span class="math-operator">=</span> (TP <span class="math-operator">+</span> TN) / (TP <span class="math-operator">+</span> TN <span class="math-operator">+</span> FP <span class="math-operator">+</span> FN)
                 </div>
                 
                 <div class="formula">
-                    Precision = TP / (TP + FP)
+                    Precision <span class="math-operator">=</span> TP / (TP <span class="math-operator">+</span> FP)
                 </div>
                 
                 <div class="formula">
-                    Recall = TP / (TP + FN)
+                    Recall <span class="math-operator">=</span> TP / (TP <span class="math-operator">+</span> FN)
                 </div>
                 
                 <div class="formula">
-                    F1-Score = 2 × (Precision × Recall) / (Precision + Recall)
+                    F1-Score <span class="math-operator">=</span> 2 <span class="math-operator">×</span> (Precision <span class="math-operator">×</span> Recall) / (Precision <span class="math-operator">+</span> Recall)
                 </div>
             </div>
             
@@ -554,8 +685,7 @@ class FireNetV2Simulator:
             
             <h2>Código de Simulación en Streamlit</h2>
             
-            <div class="code-block">
-# Simulación del sistema completo
+            <div class="code-block"># Simulación del sistema completo
 def simulate(self, fire_scenario, duration=100, noise=0.1, use_filter=True):
     probabilities = []
     filtered_probs = []
@@ -575,8 +705,7 @@ def simulate(self, fire_scenario, duration=100, noise=0.1, use_filter=True):
         alarms.append(alarm)
     
     # 4. Calcular métricas de desempeño
-    return self.calculate_metrics(results)
-            </div>
+    return self.calculate_metrics(results)</div>
             
             <h3>Validación del Modelo:</h3>
             <ul>
@@ -654,10 +783,10 @@ def simulate(self, fire_scenario, duration=100, noise=0.1, use_filter=True):
             
             <h2>Logros del Sistema</h2>
             <ul>
-                <li>✅ <strong>Objetivo alcanzado:</strong> Accuracy de 98.43% con solo 318K parámetros</li>
-                <li>✅ <strong>Restricciones cumplidas:</strong> >24 FPS en Raspberry Pi 3B</li>
-                <li>✅ <strong>Reducción de falsas alarmas:</strong> mediante control con histéresis y filtrado temporal</li>
-                <li>✅ <strong>Implementación práctica:</strong> Sistema funcional con interfaz interactiva</li>
+                <li><strong>Objetivo alcanzado:</strong> Accuracy de 98.43% con solo 318K parámetros</li>
+                <li><strong>Restricciones cumplidas:</strong> >24 FPS en Raspberry Pi 3B</li>
+                <li><strong>Reducción de falsas alarmas:</strong> mediante control con histéresis y filtrado temporal</li>
+                <li><strong>Implementación práctica:</strong> Sistema funcional con interfaz interactiva</li>
             </ul>
             
             <h2>Aplicación de Metodologías de Sistemas Duros</h2>
@@ -689,9 +818,9 @@ def simulate(self, fire_scenario, duration=100, noise=0.1, use_filter=True):
     </div>
 
     <div class="navigation">
-        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">⬅ Anterior</button>
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← ANTERIOR</button>
         <button class="nav-btn" id="slideIndicator">1 / 10</button>
-        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Siguiente ➡</button>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">SIGUIENTE →</button>
     </div>
 
     <script>
@@ -714,7 +843,6 @@ def simulate(self, fire_scenario, duration=100, noise=0.1, use_filter=True):
             
             document.getElementById('slideIndicator').textContent = `${currentSlide + 1} / ${totalSlides}`;
             
-            // Actualizar estado de botones
             document.getElementById('prevBtn').disabled = currentSlide === 0;
             document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
         }
@@ -723,7 +851,6 @@ def simulate(self, fire_scenario, duration=100, noise=0.1, use_filter=True):
             showSlide(currentSlide + direction);
         }
 
-        // Navegación con teclado
         document.addEventListener('keydown', function(event) {
             if (event.key === 'ArrowLeft') {
                 changeSlide(-1);
@@ -732,7 +859,6 @@ def simulate(self, fire_scenario, duration=100, noise=0.1, use_filter=True):
             }
         });
 
-        // Inicializar
         showSlide(0);
     </script>
 </body>
